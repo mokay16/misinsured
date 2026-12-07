@@ -1,9 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
-import PIcon from "@/components/PIcon";
 import PostCard from "@/components/PostCard";
 import ChatWidget from "@/components/ChatWidget";
-import FounderTrio from "@/components/FounderTrio";
 import HeroVideo from "@/components/HeroVideo";
+import HeroMessage from "@/components/HeroMessage";
+import PhotoHero from "@/components/PhotoHero";
+import LineArt from "@/components/LineArt";
+import { PRACTICE_AREAS } from "@/lib/practice";
 
 const FEATURED_POSTS = [
   {
@@ -31,130 +34,212 @@ const FEATURED_POSTS = [
 export default function Home() {
   return (
     <main>
-      <section className="hero">
-        <div className="hero-grid">
-          <div>
-            <div className="eyebrow">Free &middot; Independent</div>
-            <h1>Your first step toward compensation for insurance claims.</h1>
-            <p className="lede">
-              MisInsured was created to help you locate the licensed insurance law or claims expert you need &mdash; free of charge.
-            </p>
-            <div className="hero-ctas">
-              <Link href="/consumer-insurance-attorney" className="btn solid">
-                I Need a Consumer Insurance Attorney
-              </Link>
-              <Link href="/do-i-need-a-public-insurance-adjuster-or-an-attorney" className="btn ghost">
-                I&apos;m Not Sure Who I Need
+      {/* ───────────── HERO ───────────── */}
+      <PhotoHero
+        labelledBy="hero-title"
+        photo={{
+          src: "/images/kathleen-forest.jpg",
+          alt: "Kathleen DeFever standing in a sunlit forest wearing yellow-trimmed fire boots",
+        }}
+        aside={<HeroMessage />}
+      >
+        <h1 id="hero-title" className="hero-title">
+          <span className="ht-light">Your Insurance Claim</span>
+          <span className="ht-strong">Shouldn&rsquo;t Be</span>
+          <span className="ht-strong">Another Disaster.</span>
+        </h1>
+        <span className="rule" aria-hidden="true" />
+        <p className="kicker">
+          We won&rsquo;t <b>miss</b> a thing.
+        </p>
+        <p className="hero-lede">
+          Expert guidance to help you understand your claim, know your options, and decide what to do next.
+        </p>
+        <div className="hero-ctas">
+          <Link href="/contact" className="btn gold">
+            Let&rsquo;s talk <span aria-hidden="true">&rarr;</span>
+          </Link>
+          <Link href="#how-we-help" className="btn outline">
+            See how we can help
+          </Link>
+        </div>
+      </PhotoHero>
+
+      {/* ───────────── HOW CAN WE HELP ───────────── */}
+      <section className="help-strip" id="how-we-help" aria-labelledby="help-title">
+        <div className="help-intro">
+          <h2 id="help-title" className="help-title">
+            <span className="hw-big">How</span>
+            <span className="hw-small">can we help</span>
+            <span className="hw-q" aria-hidden="true">
+              ?
+            </span>
+          </h2>
+          <span className="rule" aria-hidden="true" />
+          <p className="help-sub">
+            We find what they overlook.
+            <br />
+            You get what you <em>deserve</em>.
+          </p>
+          <Link href="/how-we-help" className="textlink">
+            Our approach <span aria-hidden="true">&rarr;</span>
+          </Link>
+        </div>
+        {PRACTICE_AREAS.map((a) => (
+          <Link key={a.id} href={`/how-we-help#${a.id}`} className="help-card">
+            <LineArt name={a.art} />
+            <h3>{a.title}</h3>
+            <p>{a.blurb}</p>
+            <span className="textlink small">
+              Learn more <span aria-hidden="true">&rarr;</span>
+            </span>
+          </Link>
+        ))}
+      </section>
+
+      {/* ───────────── TESTIMONIAL BAR ───────────── */}
+      <section className="proof-bar" aria-label="Client testimonial">
+        <figure className="proof-quote">
+          <span className="pq-mark" aria-hidden="true">
+            &ldquo;
+          </span>
+          <blockquote>
+            Kathleen is <b>smart</b>, tenacious, and truly cares.
+            <br />
+            She&rsquo;s the advocate you want in <em>your</em> corner.
+          </blockquote>
+          <span className="pq-mark close" aria-hidden="true">
+            &rdquo;
+          </span>
+        </figure>
+        <div className="proof-cta">
+          <span className="eyebrow gold">Real people. Real results.</span>
+          <Link href="/about" className="textlink light small">
+            See client stories <span aria-hidden="true">&rarr;</span>
+          </Link>
+        </div>
+        <div className="proof-mono" aria-hidden="true">
+          <span>M</span>
+        </div>
+        <p className="proof-tag">
+          <span>
+            May have been
+            <br />
+            <b>Mis</b>insured.
+            <br />
+            Not anymore.
+          </span>
+        </p>
+      </section>
+
+      {/* ───────────── TWO LICENSES ───────────── */}
+      <section className="split sec">
+        <div className="split-photo">
+          <Image
+            src="/images/kathleen-boots.jpg"
+            alt="Kathleen pulling on her yellow fire boots beside her car"
+            fill
+            sizes="(max-width: 900px) 100vw, 40vw"
+          />
+        </div>
+        <div className="split-copy">
+          <span className="eyebrow">Two hats. One advocate.</span>
+          <h2 className="display">
+            Insurance attorney <span className="plus">+</span> public adjuster.
+          </h2>
+          <p>
+            Most people have to choose between a lawyer who litigates and an adjuster who documents the loss. Kathleen is
+            one of the few professionals in the United States who has worked as both &mdash; so your claim is built right
+            from day one, and fought for if it comes to that.
+          </p>
+          <div className="duo">
+            <div>
+              <h3>Public Adjuster</h3>
+              <ul className="dotlist">
+                <li>Analyzes and documents your damages</li>
+                <li>Prepares claim forms and contents inventories</li>
+                <li>Negotiates your settlement &mdash; works only for you</li>
+              </ul>
+              <Link href="/public-adjuster" className="textlink small">
+                What a public adjuster does <span aria-hidden="true">&rarr;</span>
               </Link>
             </div>
-            <div className="reassure">Free of charge. No obligation. Just a clear next step.</div>
-          </div>
-          <HeroVideo />
-        </div>
-      </section>
-
-      <section className="triage">
-        <div className="triage-head">
-          <p>Choose the option that matches your situation</p>
-        </div>
-        <div className="pillrow-grid">
-          <Link href="/consumer-insurance-attorney" className="pillcard">
-            <span className="pill-badge">Litigation Track</span>
-            <PIcon name="attorney" />
-            <h4>Consumer Insurance Attorney</h4>
-            <p>For claims that need litigation, illegal denials, or bad faith disputes.</p>
-          </Link>
-          <Link href="/do-i-need-a-public-insurance-adjuster-or-an-attorney" className="pillcard featured">
-            <span className="pill-badge">Not Sure Yet</span>
-            <PIcon name="unsure" />
-            <h4>I&apos;m Not Sure Who I Need</h4>
-            <p>Answer a few quick questions and we&apos;ll point you in the right direction.</p>
-          </Link>
-          <Link href="/public-adjuster" className="pillcard">
-            <span className="pill-badge">Valuation Track</span>
-            <PIcon name="adjuster" />
-            <h4>Public Insurance Adjuster</h4>
-            <p>For property or business interruption claims that need a skilled valuation.</p>
-          </Link>
-        </div>
-      </section>
-
-      <section className="compare">
-        <div className="compare-grid">
-          <div className="cpanel">
-            <PIcon name="attorney" />
-            <h4>Consumer Insurance Attorney</h4>
-            <div className="who">Works On Litigation</div>
-            <ul>
-              <li>Trained in insurance law and litigation</li>
-              <li>Steps in once a lawsuit needs to be filed</li>
-              <li>Handles disputes beyond property claims &mdash; any type of insurance issue</li>
-              <li>Advocates for you against the insurance company</li>
-            </ul>
-          </div>
-          <div className="cvs">or</div>
-          <div className="cpanel">
-            <PIcon name="adjuster" />
-            <h4>Public Insurance Adjuster</h4>
-            <div className="who">Works Only For You</div>
-            <ul>
-              <li>Specially trained in property insurance claims</li>
-              <li>Analyzes and documents your damages</li>
-              <li>Prepares claim forms and negotiates your settlement</li>
-              <li>Never works for the insurance company &mdash; only the policyholder</li>
-            </ul>
+            <div>
+              <h3>Insurance Attorney</h3>
+              <ul className="dotlist">
+                <li>Trained in insurance law and litigation</li>
+                <li>Handles bad-faith denials and disputes</li>
+                <li>Covers any type of insurance, not just property</li>
+              </ul>
+              <Link href="/consumer-insurance-attorney" className="textlink small">
+                When you need an attorney <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="sec on-tan">
-        <div className="how-head">
-          <div className="eyebrow" style={{ justifyContent: "center" }}>
-            How MisInsured Works
+      {/* ───────────── MEET KATHLEEN ───────────── */}
+      <section className="meet sec on-cream">
+        <div className="meet-grid">
+          <div className="meet-copy">
+            <span className="eyebrow">Meet Kathleen</span>
+            <h2 className="display">
+              &ldquo;I read the fine print so you don&rsquo;t have to. I fight for what you&rsquo;re <em>owed</em>.&rdquo;
+            </h2>
+            <p>
+              Kathleen M. DeFever has spent more than 15 years advising insurance consumers. She holds a Master of
+              Insurance Law (LLM) from the University of Connecticut School of Law and is pursuing her insurance law
+              doctorate at Ghent University.
+            </p>
+            <div className="stat-row">
+              <div className="stat">
+                <b>15+</b>
+                <span>Years advising consumers</span>
+              </div>
+              <div className="stat">
+                <b>2</b>
+                <span>Licenses: attorney &amp; adjuster</span>
+              </div>
+              <div className="stat">
+                <b>LLM</b>
+                <span>Insurance law, UConn</span>
+              </div>
+            </div>
+            <Link href="/about" className="btn outline">
+              More about Kathleen <span aria-hidden="true">&rarr;</span>
+            </Link>
           </div>
-          <h2>Free of charge, from first question to right expert.</h2>
-          <p>
-            The insurance landscape is vast and confusing, written in specialized terminology and governed by its own laws.
-            MisInsured exists to connect you with the licensed expert who can actually help.
-          </p>
-        </div>
-        <div className="flow">
-          <div className="fnode">
-            <div className="circle">1</div>
-            <h4>Tell us your situation</h4>
-            <p>Choose the option above that matches where you are with your claim.</p>
-          </div>
-          <div className="farrow">&rarr;</div>
-          <div className="fnode">
-            <div className="circle">2</div>
-            <h4>Get pointed to the right expert</h4>
-            <p>An attorney, a public adjuster, or clarity on which one you actually need.</p>
-          </div>
-          <div className="farrow">&rarr;</div>
-          <div className="fnode">
-            <div className="circle">3</div>
-            <h4>Move forward, free of charge</h4>
-            <p>MisInsured doesn&apos;t charge you to make the connection.</p>
+          <div className="meet-media">
+            <div className="meet-portrait">
+              <Image
+                src="/images/kathleen-studio.jpg"
+                alt="Portrait of Kathleen DeFever"
+                fill
+                sizes="(max-width: 900px) 80vw, 30vw"
+              />
+            </div>
+            <div className="meet-video">
+              <HeroVideo />
+            </div>
           </div>
         </div>
       </section>
 
-      <FounderTrio />
-
-      <section className="chatsec on-tan">
+      {/* ───────────── TALK IT THROUGH ───────────── */}
+      <section className="chatsec sec">
         <div className="chat-head">
-          <div className="eyebrow" style={{ justifyContent: "center" }}>
-            Talk It Through
-          </div>
-          <h2>Not sure where to start? Ask.</h2>
-          <p>The same three questions we&apos;d ask you on the phone &mdash; answer them here first.</p>
+          <span className="eyebrow">Talk it through</span>
+          <h2 className="display">Not sure where to start? Ask.</h2>
+          <p>The same questions we&rsquo;d ask you on the phone &mdash; answer them here first.</p>
         </div>
         <ChatWidget />
       </section>
 
+      {/* ───────────── PRESS ───────────── */}
       <section className="press">
         <div className="wrap">
-          <div className="label">As Seen &amp; Heard On</div>
+          <span className="eyebrow">As seen &amp; heard on</span>
           <div className="outlets">
             <span>NBC Bay Area</span>
             <span>KCBS Radio</span>
@@ -164,10 +249,16 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ───────────── RESOURCES ───────────── */}
       <section className="sec">
         <div className="blog-top">
-          <h2>Latest From MisInsured</h2>
-          <Link href="/blog">Read the full blog &rarr;</Link>
+          <div>
+            <span className="eyebrow">Resources</span>
+            <h2 className="display">Latest from MisInsured</h2>
+          </div>
+          <Link href="/blog" className="textlink">
+            Read the full blog <span aria-hidden="true">&rarr;</span>
+          </Link>
         </div>
         <div className="blog-grid">
           {FEATURED_POSTS.map((p) => (
@@ -176,17 +267,24 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="crosslink sec on-dark">
-        <div className="wrap">
-          <div>
-            <div className="eyebrow" style={{ color: "var(--rose)" }}>
-              Related
-            </div>
-            <h3>DeFever Law</h3>
+      {/* ───────────── CLOSING CTA ───────────── */}
+      <section className="closer">
+        <Image src="/images/kathleen-meadow.jpg" alt="" fill sizes="100vw" className="closer-bg" />
+        <div className="closer-in">
+          <h2 className="display">
+            They missed something.
+            <br />
+            <em>We won&rsquo;t.</em>
+          </h2>
+          <p>Tell us what happened. We&rsquo;ll help you understand where you stand &mdash; and what to do next.</p>
+          <div className="hero-ctas">
+            <Link href="/contact" className="btn gold">
+              Let&rsquo;s talk <span aria-hidden="true">&rarr;</span>
+            </Link>
+            <a href="tel:+18446471415" className="btn outline light">
+              (844) 647-1415
+            </a>
           </div>
-          <a href="https://www.defeverlaw.com/" className="btn on-dark" target="_blank" rel="noopener noreferrer">
-            Visit DeFever Law &rarr;
-          </a>
         </div>
       </section>
     </main>

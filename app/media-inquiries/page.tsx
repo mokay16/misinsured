@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
+import SideCard from "@/components/SideCard";
 
 export const metadata: Metadata = {
   title: "Media Inquiries",
@@ -9,8 +10,13 @@ export const metadata: Metadata = {
 export default function MediaInquiriesPage() {
   return (
     <main>
-      <PageHead eyebrow="Press" title="Media Inquiries" />
-      <section className="content-sec">
+      <PageHead
+        eyebrow="Press"
+        title="Media Inquiries"
+        lede="Interviews, commentary and speaking requests for Kathleen M. DeFever."
+        photo={{ src: "/images/kathleen-path.jpg", alt: "Kathleen DeFever standing on a brick path", focus: "50% 40%" }}
+      />
+      <section className="content-sec with-aside">
         <div className="content-body">
           <p>For media inquiries, please contact:</p>
           <div className="qbox">
@@ -23,6 +29,7 @@ export default function MediaInquiriesPage() {
             </p>
           </div>
         </div>
+        <SideCard />
       </section>
     </main>
   );

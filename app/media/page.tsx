@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
+import SideCard from "@/components/SideCard";
 
 export const metadata: Metadata = {
   title: "Media",
@@ -71,9 +72,10 @@ export default function MediaPage() {
         eyebrow="Press &amp; Appearances"
         title="Media"
         lede="Radio, conference, and publication appearances from MisInsured founder Kathleen M. DeFever."
+        photo={{ src: "/images/kathleen-film-set.jpg", alt: "Kathleen DeFever being filmed for an interview", layout: "cover", focus: "40% 50%" }}
       />
-      <section className="content-sec">
-        <div className="content-body" style={{ maxWidth: 820 }}>
+      <section className="content-sec with-aside">
+        <div className="content-body">
           {ITEMS.map((item, i) => (
             <div className="qbox" key={i}>
               <div className="eyebrow" style={{ marginBottom: 8 }}>
@@ -94,6 +96,7 @@ export default function MediaPage() {
             </div>
           ))}
         </div>
+        <SideCard />
       </section>
     </main>
   );

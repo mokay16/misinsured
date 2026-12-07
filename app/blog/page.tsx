@@ -16,6 +16,7 @@ export default function BlogPage() {
         eyebrow="Insurance Blog"
         title="The MisInsured Blog"
         lede="News, commentary, and consumer-rights coverage of the insurance industry."
+        photo={{ src: "/images/kathleen-doorway.jpg", alt: "Kathleen DeFever standing in a doorway", layout: "cover", focus: "50% 40%" }}
       />
       <section className="blog-listing">
         <div className="blog-grid">
@@ -23,7 +24,7 @@ export default function BlogPage() {
             <PostCard key={p.slug} href={`/blog/${p.slug}`} image={p.image} date={formatDate(p.date)} title={p.title} />
           ))}
         </div>
-        {posts.length === 0 ? <p style={{ textAlign: "center", color: "var(--slate)" }}>No posts yet.</p> : null}
+        {posts.length === 0 ? <p style={{ textAlign: "center", color: "var(--muted)" }}>No posts yet.</p> : null}
       </section>
     </main>
   );

@@ -1,24 +1,46 @@
 import Link from "next/link";
-import Image from "next/image";
+import Logo from "./Logo";
 
 export default function Footer() {
   return (
-    <footer>
+    <footer className="site-footer">
       <div className="foot-grid">
-        <Link className="logo" href="/">
-          <Image src="/images/logo.jpg" alt="MisInsured" height={24} width={100} style={{ height: 24, width: "auto" }} />
-        </Link>
-        <div className="foot-links">
-          <span>&copy; {new Date().getFullYear()} MisInsured</span>
+        <div className="foot-brand">
+          <Logo size="sm" />
+          <p>May have been misinsured. Not anymore.</p>
+        </div>
+        <nav className="foot-col" aria-label="Footer">
+          <span className="foot-h">Explore</span>
+          <Link href="/about">About</Link>
+          <Link href="/how-we-help">How We Help</Link>
+          <Link href="/blog">Resources</Link>
+          <Link href="/faq">FAQ</Link>
+          <Link href="/media">Media</Link>
+        </nav>
+        <div className="foot-col">
+          <span className="foot-h">Get in touch</span>
+          <a href="tel:+18446471415">(844) 647-1415</a>
           <Link href="/contact">Contact</Link>
           <Link href="/media-inquiries">Media Inquiries</Link>
-          <a href="https://www.defeverlaw.com/" target="_blank" rel="noopener noreferrer">
-            DeFever Law
-          </a>
           <a href="https://www.youtube.com/@MisInsured" target="_blank" rel="noopener noreferrer">
             YouTube
           </a>
         </div>
+        <div className="foot-col">
+          <span className="foot-h">Office</span>
+          <span>
+            1550G Tiburon Blvd., Suite 500
+            <br />
+            Tiburon, CA 94920
+          </span>
+          <a href="https://www.defeverlaw.com/" target="_blank" rel="noopener noreferrer">
+            DeFever Law &rarr;
+          </a>
+        </div>
+      </div>
+      <div className="foot-base">
+        <span>&copy; {new Date().getFullYear()} MisInsured, LLC</span>
+        <span>This site provides general information, not legal advice.</span>
       </div>
     </footer>
   );

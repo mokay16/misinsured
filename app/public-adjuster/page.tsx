@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
+import SideCard from "@/components/SideCard";
 import PIcon from "@/components/PIcon";
 
 export const metadata: Metadata = {
@@ -16,8 +17,9 @@ export default function PublicAdjusterPage() {
         eyebrow="Valuation Track"
         title="Public Insurance Adjuster"
         lede="Works only for you — specially trained to analyze, document, and negotiate your property insurance claim."
+        photo={{ src: "/images/kathleen-barn.jpg", alt: "Kathleen DeFever standing beside a wooden barn", layout: "cover", focus: "30% 50%" }}
       />
-      <section className="content-sec">
+      <section className="content-sec with-aside">
         <div className="content-body">
           <div className="icon-badge">
             <PIcon name="adjuster" />
@@ -69,6 +71,7 @@ export default function PublicAdjusterPage() {
             </Link>
           </div>
         </div>
+        <SideCard />
       </section>
     </main>
   );

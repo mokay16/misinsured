@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import PageHead from "@/components/PageHead";
 
 export const metadata: Metadata = {
   title: "About",
@@ -10,20 +11,18 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main>
-      <section className="pagehead">
-        <div className="pagehead-in">
-          <div className="eyebrow">Who We Are</div>
-          <h1>About MisInsured</h1>
-          <p className="lede">
-            MisInsured is your starting point when you have a question or problem with your insurance.
-          </p>
-        </div>
-      </section>
+      <PageHead
+        eyebrow="About"
+        lead="Meet"
+        title="Kathleen DeFever."
+        lede="MisInsured is your starting point when you have a question or problem with your insurance."
+        photo={{ src: "/images/kathleen-studio.jpg", alt: "Portrait of Kathleen DeFever", focus: "50% 25%" }}
+      />
 
       <section className="sec">
         <div className="auth-grid">
           <div className="auth-photo brand-photo light">
-            <Image src="/images/kd-headshot.jpg" alt="Kathleen M. DeFever" width={683} height={1024} />
+            <Image src="/images/kd-headshot.jpg" alt="Kathleen M. DeFever" width={683} height={1024} sizes="(max-width: 900px) 100vw, 40vw" />
           </div>
           <div className="auth-copy">
             <p>
@@ -33,10 +32,10 @@ export default function AboutPage() {
               you need specialized advice from a licensed insurance law or claims expert. MisInsured was created to help
               you locate that expert, free of charge.
             </p>
-            <div className="eyebrow" style={{ marginTop: 36 }}>
+            <div className="eyebrow" style={{ marginTop: 40 }}>
               About Our Founder
             </div>
-            <h2 style={{ margin: "0 0 16px" }}>Kathleen M. DeFever</h2>
+            <h2 style={{ margin: "0 0 20px" }}>Kathleen M. DeFever</h2>
             <p>
               Kathleen M. DeFever is an insurance attorney, public insurance adjuster, and insurance law expert with more
               than 15 years of experience advising insurance consumers. She is one of the few professionals in the United
@@ -64,7 +63,7 @@ export default function AboutPage() {
       </section>
 
       <section className="content-sec" style={{ paddingTop: 0 }}>
-        <div className="ctabox" style={{ maxWidth: 1180, margin: "0 auto" }}>
+        <div className="ctabox" style={{ marginTop: 0 }}>
           <div>
             <h3>Not sure where to start?</h3>
             <p>Tell us about your situation and we&apos;ll point you to the right expert, free of charge.</p>

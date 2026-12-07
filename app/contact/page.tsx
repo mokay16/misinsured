@@ -14,6 +14,7 @@ export default function ContactPage() {
         eyebrow="Get In Touch"
         title="Contact"
         lede="Free of charge, no obligation. Tell us what's going on and we'll point you to the right expert."
+        photo={{ src: "/images/kathleen-smile.jpg", alt: "Kathleen DeFever smiling", focus: "50% 30%" }}
       />
       <section className="content-sec">
         <div className="contact-grid">

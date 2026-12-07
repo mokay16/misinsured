@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
+import SideCard from "@/components/SideCard";
 import PIcon from "@/components/PIcon";
 
 export const metadata: Metadata = {
@@ -16,8 +17,9 @@ export default function ConsumerInsuranceAttorneyPage() {
         eyebrow="Litigation Track"
         title="Consumer Insurance Attorney"
         lede="Trained in insurance law and litigation — the right fit once a claim has become an unsolvable conflict."
+        photo={{ src: "/images/kathleen-peach.jpg", alt: "Portrait of Kathleen DeFever", focus: "50% 30%" }}
       />
-      <section className="content-sec">
+      <section className="content-sec with-aside">
         <div className="content-body">
           <div className="icon-badge">
             <PIcon name="attorney" />
@@ -57,6 +59,7 @@ export default function ConsumerInsuranceAttorneyPage() {
             </Link>
           </div>
         </div>
+        <SideCard />
       </section>
     </main>
   );

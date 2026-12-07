@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
+import SideCard from "@/components/SideCard";
 
 export const metadata: Metadata = {
   title: "Do I Need a Public Insurance Adjuster or an Attorney?",
@@ -29,8 +30,9 @@ export default function DoINeedPage() {
         eyebrow="Not Sure Yet"
         title="Do I need a Public Insurance Adjuster or an Attorney?"
         lede="When you contact MisInsured, we will help you determine what kind of assistance you need, free of charge."
+        photo={{ src: "/images/kathleen-navy.jpg", alt: "Kathleen DeFever outdoors in a navy jacket", focus: "50% 30%" }}
       />
-      <section className="content-sec">
+      <section className="content-sec with-aside">
         <div className="content-body">
           <p>
             You can contact us through the online form, or call{" "}
@@ -57,6 +59,7 @@ export default function DoINeedPage() {
             </Link>
           </div>
         </div>
+        <SideCard />
       </section>
     </main>
   );

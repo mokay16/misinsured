@@ -16,13 +16,13 @@ export default function PostCard({
   const inner = (
     <>
       {image ? (
-        <div className="brand-photo light" style={{ aspectRatio: "1/1" }}>
+        <div className="brand-photo light" style={{ aspectRatio: "4/3" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={image} alt="" />
         </div>
       ) : (
-        <div className="brand-photo noimg" style={{ aspectRatio: "1/1" }}>
-          <span className="noimg-mark">MI</span>
+        <div className="brand-photo noimg" style={{ aspectRatio: "4/3" }}>
+          <span className="noimg-mark" aria-hidden="true">&ldquo;</span>
         </div>
       )}
       <div className="post-body">

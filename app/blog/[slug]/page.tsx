@@ -36,7 +36,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       </section>
 
       {post.image ? (
-        <div className="article-cover" style={{ marginTop: 40 }}>
+        <div className="article-cover">
           <div className="brand-photo light">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={post.image} alt={post.title} />
