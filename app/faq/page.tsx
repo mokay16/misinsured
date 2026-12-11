@@ -91,7 +91,7 @@ export default function FaqPage() {
           <div className="ctabox">
             <div>
               <h3>Didn&rsquo;t see your question?</h3>
-              <p>Call (844) 647-1415 / 844-MIS-1415, or send us a note.</p>
+              <p>Call 844-MIS-1415 (844-647-1415), or send us a note.</p>
             </div>
             <Link href="/contact" className="btn gold">
               Let&rsquo;s talk <span aria-hidden="true">&rarr;</span>

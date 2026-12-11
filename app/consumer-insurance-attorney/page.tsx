@@ -51,7 +51,7 @@ export default function ConsumerInsuranceAttorneyPage() {
               <h3>Get a free analysis of your issue</h3>
               <p>
                 We can provide you with the contact information of a reputable Attorney, Public Adjuster, or other
-                source of assistance. Or call 844-647-1415 / 844-MIS-1415.
+                source of assistance. Or call 844-MIS-1415 (844-647-1415).
               </p>
             </div>
             <Link href="/contact" className="btn on-dark">

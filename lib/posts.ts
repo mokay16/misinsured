@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { topicFor, type TopicId } from "./topics";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "blog");
 
@@ -10,6 +11,7 @@ export type PostMeta = {
   date: string;
   excerpt: string;
   image?: string;
+  topic: TopicId;
 };
 
 export type Post = PostMeta & { content: string };
@@ -33,6 +35,7 @@ export function getAllPosts(): PostMeta[] {
       date: data.date as string,
       excerpt: (data.excerpt as string) || "",
       image: (data.image as string) || undefined,
+      topic: topicFor(data.title as string, (data.excerpt as string) ?? "", data.topic as string | undefined),
     };
   });
   return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
@@ -49,6 +52,7 @@ export function getPost(slug: string): Post | null {
     date: data.date as string,
     excerpt: (data.excerpt as string) || "",
     image: (data.image as string) || undefined,
+    topic: topicFor(data.title as string, (data.excerpt as string) ?? "", data.topic as string | undefined),
     content,
   };
 }

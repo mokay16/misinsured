@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
 import ContactForm from "@/components/ContactForm";
+import { PHONE, FAX } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -34,12 +35,14 @@ export default function ContactPage() {
             <div className="info-row">
               <span className="k">Phone</span>
               <span className="v">
-                <a href="tel:+18446471415">(844) 647-1415</a>
+                <a href={`tel:${PHONE.tel}`}>{PHONE.vanity}</a>
+                <br />
+                {PHONE.digits}
               </span>
             </div>
             <div className="info-row">
               <span className="k">Fax</span>
-              <span className="v">(415) 366-1415</span>
+              <span className="v">{FAX}</span>
             </div>
           </div>
         </div>

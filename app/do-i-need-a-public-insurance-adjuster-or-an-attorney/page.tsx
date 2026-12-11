@@ -37,9 +37,9 @@ export default function DoINeedPage() {
           <p>
             You can contact us through the online form, or call{" "}
             <a href="tel:+18446471415" style={{ color: "var(--maroon)", fontWeight: 600 }}>
-              844-647-1415
+              844-MIS-1415
             </a>{" "}
-            / 844-MIS-1415.
+            (844-647-1415).
           </p>
           <h2>Here are some questions to ask yourself:</h2>
           {QUESTIONS.map((item) => (

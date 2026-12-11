@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import LineArt from "@/components/LineArt";
@@ -53,6 +54,15 @@ export default function HowWeHelpPage() {
       {PRACTICE_AREAS.map((a, i) => (
         <section key={a.id} id={a.id} className={`area sec${i % 2 === 0 ? " on-cream" : ""}`}>
           <div className="area-grid">
+            <div className="area-photo">
+              <Image
+                src={a.photo.src}
+                alt={a.photo.alt}
+                fill
+                sizes="(max-width: 900px) 100vw, 34vw"
+                style={{ objectPosition: a.photo.focus ?? "50% 50%" }}
+              />
+            </div>
             <div className="area-head">
               <LineArt name={a.art} />
               <h2 className="display">{a.title}</h2>
@@ -70,6 +80,16 @@ export default function HowWeHelpPage() {
               </Link>
             </div>
           </div>
+          <ol className="story" aria-label={`How a ${a.title.toLowerCase()} claim usually goes`}>
+            {a.story.map((beat, n) => (
+              <li key={beat.title} className={`story-beat${n === a.story.length - 1 ? " is-us" : ""}`}>
+                <LineArt name={beat.art} />
+                <span className="story-n">{String(n + 1).padStart(2, "0")}</span>
+                <h3>{beat.title}</h3>
+                <p>{beat.body}</p>
+              </li>
+            ))}
+          </ol>
         </section>
       ))}
 

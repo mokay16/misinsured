@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import { PHONE } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -19,7 +20,10 @@ export default function Footer() {
         </nav>
         <div className="foot-col">
           <span className="foot-h">Get in touch</span>
-          <a href="tel:+18446471415">(844) 647-1415</a>
+          <a href={`tel:${PHONE.tel}`} className="foot-phone">
+            {PHONE.vanity}
+            <small>{PHONE.digits}</small>
+          </a>
           <Link href="/contact">Contact</Link>
           <Link href="/media-inquiries">Media Inquiries</Link>
           <a href="https://www.youtube.com/@MisInsured" target="_blank" rel="noopener noreferrer">

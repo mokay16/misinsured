@@ -16,7 +16,11 @@ export default function AboutPage() {
         lead="Meet"
         title="Kathleen DeFever."
         lede="MisInsured is your starting point when you have a question or problem with your insurance."
-        photo={{ src: "/images/kathleen-studio.jpg", alt: "Portrait of Kathleen DeFever", focus: "50% 25%" }}
+        photo={{
+          src: "/images/kathleen-yellow-heels.jpg",
+          alt: "Kathleen DeFever standing on a brick driveway, dressed in black with yellow heels",
+          focus: "50% 35%",
+        }}
       />
 
       <section className="sec">

@@ -1,19 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { startTransition, useActionState, useState } from "react";
+import { sendInquiry, type ContactState } from "@/app/contact/actions";
 
 const MESSAGE_LIMIT = 750;
 
 export default function ContactForm() {
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [state, formAction, pending] = useActionState<ContactState, FormData>(sendInquiry, { status: "idle" });
 
+  // Submitting through onSubmit (instead of <form action>) keeps what the visitor typed
+  // if sending fails, because React would otherwise reset the form after the action.
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSubmitted(true);
+    const data = new FormData(e.currentTarget);
+    startTransition(() => formAction(data));
   }
 
-  if (submitted) {
+  if (state.status === "sent") {
     return (
       <div className="qbox">
         <b>Thanks — we&apos;ve got your message.</b>
@@ -23,7 +27,11 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form className="contact-form" onSubmit={handleSubmit} aria-busy={pending}>
+      <div className="hp-field" aria-hidden="true">
+        <label htmlFor="company">Company</label>
+        <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="form-row">
         <div className="field">
           <label htmlFor="firstName">
@@ -75,6 +83,8 @@ export default function ContactForm() {
             Select one&hellip;
           </option>
           <option value="property">Property / Homeowners</option>
+          <option value="tenants-landlords">Tenants / Landlords</option>
+          <option value="fire">Fire</option>
           <option value="business-interruption">Business Interruption</option>
           <option value="auto">Auto</option>
           <option value="life">Life</option>
@@ -118,8 +128,14 @@ export default function ContactForm() {
         with your personal information, and will be used to reduce spam.
       </p>
 
-      <button type="submit" className="btn solid" style={{ alignSelf: "flex-start" }}>
-        Send Message
+      {state.status === "error" ? (
+        <p className="form-error" role="alert">
+          {state.message}
+        </p>
+      ) : null}
+
+      <button type="submit" className="btn solid" style={{ alignSelf: "flex-start" }} disabled={pending}>
+        {pending ? "Sending…" : "Send Message"}
       </button>
     </form>
   );

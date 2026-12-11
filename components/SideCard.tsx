@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { PHONE } from "@/lib/site";
 
 /** Sticky "talk to Kathleen" card shown beside long-form content on interior pages. */
 export default function SideCard() {
@@ -13,9 +14,10 @@ export default function SideCard() {
       <Link href="/contact" className="btn gold">
         Let&rsquo;s talk <span aria-hidden="true">&rarr;</span>
       </Link>
-      <a href="tel:+18446471415" className="sc-phone">
+      <a href={`tel:${PHONE.tel}`} className="sc-phone">
         <span className="sc-label">Or call</span>
-        (844) 647-1415
+        {PHONE.vanity}
+        <span className="sc-digits">{PHONE.digits}</span>
       </a>
     </aside>
   );

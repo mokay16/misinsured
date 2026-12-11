@@ -2,44 +2,68 @@ import Image from "next/image";
 import Link from "next/link";
 import PostCard from "@/components/PostCard";
 import ChatWidget from "@/components/ChatWidget";
-import HeroVideo from "@/components/HeroVideo";
+import VideoPlayer, { type VideoSource } from "@/components/VideoPlayer";
 import HeroMessage from "@/components/HeroMessage";
 import PhotoHero from "@/components/PhotoHero";
 import LineArt from "@/components/LineArt";
 import { PRACTICE_AREAS } from "@/lib/practice";
+import { PHONE } from "@/lib/site";
+import { getAllPosts, formatDate } from "@/lib/posts";
 
-const FEATURED_POSTS = [
+/**
+ * Video shown right after "How can we help?". Set this when the new video arrives, e.g.
+ *   { kind: "youtube", id: "VIDEO_ID", title: "…" }   or
+ *   { kind: "file", src: "/video/kathleen-intro.mp4", poster: "/images/….jpg", title: "…" }
+ */
+const INTRO_VIDEO: VideoSource | null = null;
+
+/** Kathleen's new quote for the "Meet Kathleen" section. Shown as the headline when set. */
+const MEET_QUOTE: string | null = null;
+
+/**
+ * Press strip. Drop each outlet's logo into public/press/ (SVG or transparent PNG) and set `logo`;
+ * until then the outlet's name is shown in type. Each links to the post about that appearance.
+ */
+const PRESS: { name: string; logo?: string; h?: number; post: string; note: string }[] = [
+  { name: "NBC Bay Area", logo: "/press/nbc-bay-area.svg", h: 40, post: "fire-victims-hire-a-public-adjuster", note: "advice to fire victims" },
   {
-    slug: "even-beyonce-feels-your-insurance-woes",
-    date: "April 1, 2024",
-    title: "Even Beyonce Feels Your Insurance Woes",
+    name: "KCBS Radio",
+    logo: "/press/kcbs.svg",
+    h: 34,
+    post: "radio-appearance-insurance-companies-withhold-policies-for-california-homeowners-due-to-wildfire-risks",
+    note: "wildfire risk and California homeowners",
   },
   {
-    slug: "radio-appearance-insurance-companies-withhold-policies-for-california-homeowners-due-to-wildfire-risks",
-    date: "September 2, 2022",
-    title: "Radio Appearance on KCBS: Insurers Withhold Policies for CA Homeowners Due to Wildfire Risk",
+    name: "KALW 97.1 SF",
+    logo: "/press/kalw.png",
+    h: 24,
+    post: "insurance-coverage-and-your-rights-kalw-97-1-radio-san-francisco-podcast",
+    note: "insurance coverage and your rights",
   },
-  {
-    slug: "certified-in-colorado",
-    date: "February 16, 2022",
-    title: "Certified Public Insurance Adjuster in Colorado",
-  },
-  {
-    slug: "fire-victims-hire-a-public-adjuster",
-    date: "October 5, 2020",
-    title: "NBC Bay Area News to Fire Victims: Hire a Public Adjuster",
-  },
+  { name: "AIDA Europe", logo: "/press/aida.svg", h: 46, post: "transparency-in-insurance-contract-law-may-19", note: "transparency in insurance contract law" },
+];
+
+const FEATURED_SLUGS = [
+  "radio-appearance-insurance-companies-withhold-policies-for-california-homeowners-due-to-wildfire-risks",
+  "why-should-you-hire-a-public-adjuster",
+  "the-reservation-of-rights-quite-possibly-the-dirtiest-trick-in-your-insurers-book",
+  "tips-for-filing-your-insurance-claim",
 ];
 
 export default function Home() {
+  const all = getAllPosts();
+  const featured = FEATURED_SLUGS.map((slug) => all.find((p) => p.slug === slug)).filter((p) => p !== undefined);
+
   return (
     <main>
       {/* ───────────── HERO ───────────── */}
       <PhotoHero
         labelledBy="hero-title"
         photo={{
-          src: "/images/kathleen-forest.jpg",
-          alt: "Kathleen DeFever standing in a sunlit forest wearing yellow-trimmed fire boots",
+          src: "/images/kathleen-window.jpg",
+          alt: "Kathleen DeFever smiling in front of a bright window, wearing a plum top",
+          layout: "cover",
+          focus: "88% 30%",
         }}
         aside={<HeroMessage />}
       >
@@ -96,6 +120,17 @@ export default function Home() {
           </Link>
         ))}
       </section>
+
+      {/* ───────────── VIDEO ───────────── */}
+      {INTRO_VIDEO ? (
+        <section className="video-sec" aria-label={INTRO_VIDEO.title}>
+          <VideoPlayer video={INTRO_VIDEO} />
+        </section>
+      ) : process.env.NODE_ENV === "development" ? (
+        <section className="video-sec" aria-hidden="true">
+          <div className="video-frame video-slot">New video goes here (set INTRO_VIDEO in app/page.tsx)</div>
+        </section>
+      ) : null}
 
       {/* ───────────── TESTIMONIAL BAR ───────────── */}
       <section className="proof-bar" aria-label="Client testimonial">
@@ -180,18 +215,26 @@ export default function Home() {
       </section>
 
       {/* ───────────── MEET KATHLEEN ───────────── */}
-      <section className="meet sec on-cream">
+      <section className="meet sec on-cream" aria-labelledby="meet-title">
         <div className="meet-grid">
           <div className="meet-copy">
             <span className="eyebrow">Meet Kathleen</span>
-            <h2 className="display">
-              &ldquo;I read the fine print so you don&rsquo;t have to. I fight for what you&rsquo;re <em>owed</em>.&rdquo;
-            </h2>
+            {MEET_QUOTE ? (
+              <h2 id="meet-title" className="display meet-quote">
+                &ldquo;{MEET_QUOTE}&rdquo;
+              </h2>
+            ) : (
+              <h2 id="meet-title" className="display">
+                Kathleen M. DeFever
+              </h2>
+            )}
             <p>
               Kathleen M. DeFever has spent more than 15 years advising insurance consumers. She holds a Master of
               Insurance Law (LLM) from the University of Connecticut School of Law and is pursuing her insurance law
               doctorate at Ghent University.
             </p>
+          </div>
+          <div className="meet-side">
             <div className="stat-row">
               <div className="stat">
                 <b>15+</b>
@@ -210,19 +253,6 @@ export default function Home() {
               More about Kathleen <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
-          <div className="meet-media">
-            <div className="meet-portrait">
-              <Image
-                src="/images/kathleen-studio.jpg"
-                alt="Portrait of Kathleen DeFever"
-                fill
-                sizes="(max-width: 900px) 80vw, 30vw"
-              />
-            </div>
-            <div className="meet-video">
-              <HeroVideo />
-            </div>
-          </div>
         </div>
       </section>
 
@@ -240,12 +270,20 @@ export default function Home() {
       <section className="press">
         <div className="wrap">
           <span className="eyebrow">As seen &amp; heard on</span>
-          <div className="outlets">
-            <span>NBC Bay Area</span>
-            <span>KCBS Radio</span>
-            <span>KALW 97.1 SF</span>
-            <span>AIDA Europe</span>
-          </div>
+          <ul className="outlets">
+            {PRESS.map((o) => (
+              <li key={o.name}>
+                <Link href={`/blog/${o.post}`} title={`${o.name}: ${o.note}`}>
+                  {o.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={o.logo} alt={o.name} style={{ height: `calc(${o.h ?? 36}px * var(--logo-scale))` }} />
+                  ) : (
+                    <span className="outlet-name">{o.name}</span>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -254,15 +292,22 @@ export default function Home() {
         <div className="blog-top">
           <div>
             <span className="eyebrow">Resources</span>
-            <h2 className="display">Latest from MisInsured</h2>
+            <h2 className="display">Helpful reads from MisInsured</h2>
           </div>
           <Link href="/blog" className="textlink">
             Read the full blog <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
         <div className="blog-grid">
-          {FEATURED_POSTS.map((p) => (
-            <PostCard key={p.slug} href={`/blog/${p.slug}`} date={p.date} title={p.title} />
+          {featured.map((p) => (
+            <PostCard
+              key={p.slug}
+              href={`/blog/${p.slug}`}
+              image={p.image}
+              date={formatDate(p.date)}
+              title={p.title}
+              topic={p.topic}
+            />
           ))}
         </div>
       </section>
@@ -281,8 +326,8 @@ export default function Home() {
             <Link href="/contact" className="btn gold">
               Let&rsquo;s talk <span aria-hidden="true">&rarr;</span>
             </Link>
-            <a href="tel:+18446471415" className="btn outline light">
-              (844) 647-1415
+            <a href={`tel:${PHONE.tel}`} className="btn outline light" aria-label={`Call ${PHONE.digits}`}>
+              {PHONE.vanity}
             </a>
           </div>
         </div>
