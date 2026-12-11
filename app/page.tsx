@@ -60,10 +60,9 @@ export default function Home() {
       <PhotoHero
         labelledBy="hero-title"
         photo={{
-          src: "/images/kathleen-window.jpg",
-          alt: "Kathleen DeFever smiling in front of a bright window, wearing a plum top",
-          layout: "cover",
-          focus: "88% 30%",
+          src: "/images/kathleen-portrait-plum.jpg",
+          alt: "Portrait of Kathleen DeFever smiling, wearing a plum top",
+          focus: "50% 45%",
         }}
         aside={<HeroMessage />}
       >
