@@ -45,8 +45,8 @@ export default function PhotoHero({
             fill
             loading="eager"
             fetchPriority="high"
-            sizes={layout === "cover" ? "(max-width: 1020px) 100vw, 60vw" : "(max-width: 1020px) 90vw, 36vw"}
-            style={photo.focus ? { objectPosition: photo.focus } : undefined}
+            sizes={layout === "cover" ? "(max-width: 1180px) 100vw, 60vw" : "(max-width: 1020px) 90vw, 36vw"}
+            style={photo.focus ? ({ "--hp-focus": photo.focus } as React.CSSProperties) : undefined}
           />
         </div>
         <div className="hp-fog" aria-hidden="true" />

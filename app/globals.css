@@ -211,7 +211,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--ink);margin:0;}
   -webkit-mask-image:linear-gradient(to right, transparent 0, #000 14%, #000 72%, transparent 100%);
   mask-image:linear-gradient(to right, transparent 0, #000 14%, #000 72%, transparent 100%);
 }
-.hp-figure img{object-fit:cover;object-position:50% 72%;}
+.hp-figure img{object-fit:cover;object-position:var(--hp-focus, 50% 72%);}
 /* morning fog drifting in from the right, plus a haze at the top for the nav */
 .hp-fog{
   position:absolute;inset:0;pointer-events:none;
@@ -253,8 +253,28 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--ink);margin:0;}
 /* landscape photo fills the panel edge to edge */
 .hero-photo.cover .hp-figure{left:0;width:100%;-webkit-mask-image:none;mask-image:none;}
 /* landscape photo with the quote: quote hugs the right edge, light haze behind it only */
-@media (min-width:1021px){.hero-photo.cover .hero-msg{right:clamp(20px,2.4vw,40px);width:min(30%,320px);}}
-@media (min-width:1021px){.hero-photo.cover.has-aside .hp-fog{background:linear-gradient(to right, rgba(241,236,229,0) 62%, rgba(241,236,229,.55) 80%, rgba(241,236,229,.75) 100%),linear-gradient(to bottom, rgba(241,236,229,.55) 0, rgba(241,236,229,0) 22%);}}
+@media (min-width:1181px){.hero-photo.cover .hero-msg{right:clamp(20px,2.4vw,40px);width:min(30%,320px);}}
+/* Keep the face in view at every panel size. The panel is always taller than the photo's 16:9,
+   so the photo is drawn at full height and only its x offset matters. Place the face centre
+   (--face-x of the photo's width) midway between the diagonal edge (about 8.4% in, at face
+   height) and the quote's left edge, clamped so the photo still covers the panel. */
+@media (min-width:601px){
+  .hero-photo.cover.has-aside{--img-ar:1.7778;--face-x:.475;--clip-x:8.4cqw;--msg-w:min(30cqw,320px);--msg-r:clamp(20px,2.4vw,40px);}
+  .hero-photo.cover.has-aside .hp-figure{container-type:size;}
+  .hero-photo.cover.has-aside .hp-figure img{
+    object-position:
+      clamp(calc(100cqw - var(--img-ar) * 100cqh),
+            calc((var(--clip-x) + 100cqw - var(--msg-w) - var(--msg-r)) / 2 - var(--face-x) * var(--img-ar) * 100cqh),
+            0px)
+      40%;
+  }
+}
+/* stacked (tablet / small laptop): straight top edge, quote in a narrow column on the window side */
+@media (min-width:601px) and (max-width:1180px){
+  .hero-photo.cover.has-aside{--clip-x:0px;--msg-w:min(34cqw,340px);--msg-r:var(--gutter);}
+  .hero-photo.cover .hero-msg{top:24%;bottom:auto;width:min(34%,340px);}
+}
+@media (min-width:1181px){.hero-photo.cover.has-aside .hp-fog{background:linear-gradient(to right, rgba(241,236,229,0) 62%, rgba(241,236,229,.55) 80%, rgba(241,236,229,.75) 100%),linear-gradient(to bottom, rgba(241,236,229,.55) 0, rgba(241,236,229,0) 22%);}}
 /* without floating text the fog only needs to soften the top (behind the nav) and the edges */
 .hero-photo.no-aside .hp-fog{
   background:
@@ -263,7 +283,8 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--ink);margin:0;}
     linear-gradient(to left, rgba(241,236,229,.35) 0, rgba(241,236,229,0) 25%);
 }
 
-@media (max-width:1020px){
+/* Below 1180px the split panel gets too narrow for a face and a quote, so the hero stacks. */
+@media (max-width:1180px){
   .hero{display:block;min-height:0;}
   .hero-copy{padding:56px var(--gutter) 64px;max-width:none;}
   .hero-photo{position:relative;left:auto;height:min(118vw, 680px);clip-path:polygon(0 6%, 100% 0, 100% 100%, 0 100%);}
@@ -273,6 +294,8 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--ink);margin:0;}
   .hm-mark{font-size:120px;margin-bottom:12px;}
   @keyframes wipe{from{clip-path:polygon(0 100%, 100% 100%, 100% 100%, 0 100%);}to{clip-path:polygon(0 6%, 100% 0, 100% 100%, 0 100%);}}
 }
+/* small laptops: the header still floats over the hero here, so clear it */
+@media (min-width:1021px) and (max-width:1180px){.hero-copy{padding-top:150px;}}
 @media (max-width:600px){
   .hero-copy{padding:40px var(--gutter) 48px;}
   .hero-ctas .btn{flex:1 1 100%;}
@@ -282,10 +305,15 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--ink);margin:0;}
   .hero-photo.no-aside{padding-bottom:0;}
   .hp-figure{position:relative;width:100%;height:auto;aspect-ratio:2/3;left:0;-webkit-mask-image:linear-gradient(to bottom, #000 70%, transparent 100%);mask-image:linear-gradient(to bottom, #000 70%, transparent 100%);}
   .hero-photo.figure.no-aside .hp-figure{left:0;transform:none;width:100%;aspect-ratio:4/5;}
-  .hero-photo.cover .hp-figure{aspect-ratio:4/3;-webkit-mask-image:none;mask-image:none;}
+  /* phones: a taller crop centred on the face, fading into the page, quote clear below it */
+  .hero-photo.cover{background:var(--cream);}
+  .hero-photo.cover .hp-figure{aspect-ratio:4/5;-webkit-mask-image:linear-gradient(to bottom, #000 82%, transparent 100%);mask-image:linear-gradient(to bottom, #000 82%, transparent 100%);}
+  .hero-photo.cover .hp-figure img{object-position:45% 0;}
+  .hero-photo.cover .hp-fog{display:none;}
   .hp-fog{background:linear-gradient(to bottom, rgba(241,236,229,0) 50%, rgba(241,236,229,.92) 85%);}
   .hero-photo.no-aside .hp-fog{background:linear-gradient(to bottom, rgba(241,236,229,0) 70%, rgba(241,236,229,.5) 100%);}
   .hero-msg{position:relative;inset:auto;width:auto;margin:-40px var(--gutter) 0;min-height:200px;}
+  .hero-photo.cover .hero-msg{margin-top:8px;min-height:180px;}
   .hm-creds{align-items:flex-start;text-align:left;}
   .hm-plus{margin:0 0 0 2.2em;align-self:flex-start;}
 }
@@ -410,6 +438,10 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--ink);margin:0;}
 /* modern player for self-hosted video */
 .vp-wrap{position:relative;max-width:1120px;margin:0 auto;}
 .video-sec{overflow-x:clip;}
+/* homepage film runs edge to edge: full bleed, square corners, never taller than the screen */
+.video-sec:has(.vp-wrap){padding:0;margin-bottom:var(--section-sm);}
+.video-sec .vp-wrap{max-width:none;}
+.video-sec .vp{border-radius:0;box-shadow:none;max-height:100svh;width:100%;}
 .vp{position:relative;aspect-ratio:16/9;border-radius:clamp(14px,1.6vw,24px);overflow:hidden;background:var(--ink);box-shadow:0 50px 90px -50px rgba(24,27,27,.6), 0 0 0 1px rgba(24,27,27,.06);isolation:isolate;}
 .vp video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer;}
 .vp::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top, rgba(10,12,12,.55), rgba(10,12,12,0));pointer-events:none;transition:opacity .4s var(--ease);}
@@ -545,6 +577,8 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--ink);margin:0;}
   .ph-photo{order:-1;aspect-ratio:16/9;}
   .ph-copy{padding:36px var(--gutter) 44px;max-width:none;}
 }
+/* phones: a taller frame so full-length photos still show her face at a readable size */
+@media (max-width:600px){.ph-photo{aspect-ratio:5/4;}}
 
 .breadcrumb{list-style:none;margin:0 0 var(--stack-s);padding:0;display:flex;flex-wrap:wrap;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
 .breadcrumb li{display:flex;align-items:center;min-width:0;}

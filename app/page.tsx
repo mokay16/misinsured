@@ -17,9 +17,9 @@ import { getAllPosts, formatDate } from "@/lib/posts";
  */
 const INTRO_VIDEO: VideoSource | null = {
   kind: "file",
-  src: "/videos/kathleen-campaign.mp4",
-  poster: "/videos/kathleen-campaign-poster.jpg",
-  title: "Kathleen DeFever",
+  src: "/videos/misinsured.mp4",
+  poster: "/videos/misinsured-poster.jpg",
+  title: "MisInsured with Kathleen DeFever",
 };
 
 /** Kathleen's new quote for the "Meet Kathleen" section. Shown as the headline when set. */
