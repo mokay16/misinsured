@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import SideCard from "@/components/SideCard";
+import { HELP_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -73,10 +74,10 @@ export default function FaqPage() {
   return (
     <main>
       <PageHead
-        eyebrow="FAQ"
+        current="FAQ"
         title="Questions, answered plainly."
+        photo={{ src: "/images/kathleen-forest-path.jpg", alt: "Kathleen DeFever on a forest path", focus: "50% 40%" }}
         lede="Insurance is written in its own language. Here's what people ask us most — in ours."
-        photo={{ src: "/images/kathleen-forest-path.jpg", alt: "Kathleen DeFever on a forest path", focus: "50% 45%" }}
       />
       <section className="content-sec with-aside">
         <div className="content-body">
@@ -98,7 +99,7 @@ export default function FaqPage() {
             </Link>
           </div>
         </div>
-        <SideCard />
+        <SideCard links={HELP_LINKS} current="/faq" title="Getting help" />
       </section>
     </main>
   );

@@ -28,10 +28,10 @@ export default function BlogPage() {
   return (
     <main>
       <PageHead
-        eyebrow="Insurance Blog"
+        current="Resources"
         title="The MisInsured Blog"
+        photo={{ src: "/images/kathleen-doorway.jpg", alt: "Kathleen DeFever standing in a doorway", focus: "50% 40%" }}
         lede="News, commentary, and consumer-rights coverage of the insurance industry."
-        photo={{ src: "/images/kathleen-doorway.jpg", alt: "Kathleen DeFever standing in a doorway", layout: "cover", focus: "50% 40%" }}
       />
       <section className="blog-listing">
         {posts.length === 0 ? (

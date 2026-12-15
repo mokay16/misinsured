@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Link from "next/link";
+import PageHead from "@/components/PageHead";
+import { CRUMB } from "@/lib/site";
+import { topicInfo } from "@/lib/topics";
 import { getAllPosts, getPost, formatDate } from "@/lib/posts";
 
 export function generateStaticParams() {
@@ -25,15 +28,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <main>
-      <section className="article-head">
-        <div className="article-head-in">
-          <div className="breadcrumb">
-            <Link href="/blog">Blog</Link> / {post.title}
-          </div>
-          <h1>{post.title}</h1>
-          <div className="article-meta">{formatDate(post.date)}</div>
-        </div>
-      </section>
+      <PageHead
+        crumbs={[CRUMB.resources]}
+        current="Article"
+        article
+        title={post.title}
+        meta={
+          <>
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            <span className="post-topic">{topicInfo(post.topic).label}</span>
+          </>
+        }
+      />
 
       {post.image ? (
         <div className="article-cover">

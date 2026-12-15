@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import SideCard from "@/components/SideCard";
+import { CRUMB, HELP_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Do I Need a Public Insurance Adjuster or an Attorney?",
@@ -27,10 +28,11 @@ export default function DoINeedPage() {
   return (
     <main>
       <PageHead
-        eyebrow="Not Sure Yet"
+        crumbs={[CRUMB.help]}
+        current="Which one do I need?"
         title="Do I need a Public Insurance Adjuster or an Attorney?"
+        photo={{ src: "/images/kathleen-meadow.jpg", alt: "Kathleen DeFever standing at the edge of a forest meadow", focus: "50% 30%" }}
         lede="When you contact MisInsured, we will help you determine what kind of assistance you need, free of charge."
-        photo={{ src: "/images/kathleen-navy.jpg", alt: "Kathleen DeFever outdoors in a navy jacket", focus: "50% 30%" }}
       />
       <section className="content-sec with-aside">
         <div className="content-body">
@@ -59,7 +61,7 @@ export default function DoINeedPage() {
             </Link>
           </div>
         </div>
-        <SideCard />
+        <SideCard links={HELP_LINKS} current="/do-i-need-a-public-insurance-adjuster-or-an-attorney" title="Getting help" />
       </section>
     </main>
   );

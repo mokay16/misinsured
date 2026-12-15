@@ -12,10 +12,9 @@ export default function ContactPage() {
   return (
     <main>
       <PageHead
-        eyebrow="Get In Touch"
         title="Contact"
+        photo={{ src: "/images/kathleen-window.jpg", alt: "Kathleen DeFever smiling in front of a bright window", focus: "50% 30%" }}
         lede="Free of charge, no obligation. Tell us what's going on and we'll point you to the right expert."
-        photo={{ src: "/images/kathleen-smile.jpg", alt: "Kathleen DeFever smiling", focus: "50% 30%" }}
       />
       <section className="content-sec">
         <div className="contact-grid">

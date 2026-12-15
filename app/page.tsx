@@ -15,7 +15,12 @@ import { getAllPosts, formatDate } from "@/lib/posts";
  *   { kind: "youtube", id: "VIDEO_ID", title: "…" }   or
  *   { kind: "file", src: "/video/kathleen-intro.mp4", poster: "/images/….jpg", title: "…" }
  */
-const INTRO_VIDEO: VideoSource | null = null;
+const INTRO_VIDEO: VideoSource | null = {
+  kind: "file",
+  src: "/videos/kathleen-campaign.mp4",
+  poster: "/videos/kathleen-campaign-poster.jpg",
+  title: "Kathleen DeFever",
+};
 
 /** Kathleen's new quote for the "Meet Kathleen" section. Shown as the headline when set. */
 const MEET_QUOTE: string | null = null;
@@ -60,9 +65,10 @@ export default function Home() {
       <PhotoHero
         labelledBy="hero-title"
         photo={{
-          src: "/images/kathleen-portrait-plum.jpg",
-          alt: "Portrait of Kathleen DeFever smiling, wearing a plum top",
-          focus: "50% 45%",
+          src: "/images/kathleen-window.jpg",
+          alt: "Kathleen DeFever smiling in front of a bright window, wearing a plum top",
+          layout: "cover",
+          focus: "90% 30%",
         }}
         aside={<HeroMessage />}
       >

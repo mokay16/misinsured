@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import SideCard from "@/components/SideCard";
 import PIcon from "@/components/PIcon";
+import { CRUMB, HELP_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Public Insurance Adjuster",
@@ -14,10 +15,11 @@ export default function PublicAdjusterPage() {
   return (
     <main>
       <PageHead
-        eyebrow="Valuation Track"
+        crumbs={[CRUMB.help]}
+        current="Public Adjuster"
         title="Public Insurance Adjuster"
+        photo={{ src: "/images/kathleen-barn.jpg", alt: "Kathleen DeFever standing beside a wooden barn", focus: "30% 50%" }}
         lede="Works only for you — specially trained to analyze, document, and negotiate your property insurance claim."
-        photo={{ src: "/images/kathleen-barn.jpg", alt: "Kathleen DeFever standing beside a wooden barn", layout: "cover", focus: "30% 50%" }}
       />
       <section className="content-sec with-aside">
         <div className="content-body">
@@ -71,7 +73,7 @@ export default function PublicAdjusterPage() {
             </Link>
           </div>
         </div>
-        <SideCard />
+        <SideCard links={HELP_LINKS} current="/public-adjuster" title="Getting help" />
       </section>
     </main>
   );

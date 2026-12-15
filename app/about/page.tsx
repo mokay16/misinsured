@@ -12,14 +12,14 @@ export default function AboutPage() {
   return (
     <main>
       <PageHead
-        eyebrow="About"
         lead="Meet"
         title="Kathleen DeFever."
+        current="About"
         lede="MisInsured is your starting point when you have a question or problem with your insurance."
         photo={{
           src: "/images/kathleen-yellow-heels.jpg",
           alt: "Kathleen DeFever standing on a brick driveway, dressed in black with yellow heels",
-          focus: "50% 35%",
+          focus: "50% 28%",
         }}
       />
 

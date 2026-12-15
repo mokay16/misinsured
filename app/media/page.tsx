@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import SideCard from "@/components/SideCard";
+import { CRUMB, ABOUT_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Media",
@@ -69,10 +70,10 @@ export default function MediaPage() {
   return (
     <main>
       <PageHead
-        eyebrow="Press &amp; Appearances"
+        crumbs={[CRUMB.about]}
         title="Media"
+        photo={{ src: "/images/kathleen-film-set.jpg", alt: "Kathleen DeFever being filmed for an interview", focus: "28% 50%" }}
         lede="Radio, conference, and publication appearances from MisInsured founder Kathleen M. DeFever."
-        photo={{ src: "/images/kathleen-film-set.jpg", alt: "Kathleen DeFever being filmed for an interview", layout: "cover", focus: "40% 50%" }}
       />
       <section className="content-sec with-aside">
         <div className="content-body">
@@ -96,7 +97,7 @@ export default function MediaPage() {
             </div>
           ))}
         </div>
-        <SideCard />
+        <SideCard links={ABOUT_LINKS} current="/media" title="About MisInsured" />
       </section>
     </main>
   );

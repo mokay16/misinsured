@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import SideCard from "@/components/SideCard";
 import PIcon from "@/components/PIcon";
+import { CRUMB, HELP_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Consumer Insurance Attorney",
@@ -14,10 +15,11 @@ export default function ConsumerInsuranceAttorneyPage() {
   return (
     <main>
       <PageHead
-        eyebrow="Litigation Track"
+        crumbs={[CRUMB.help]}
+        current="Insurance Attorney"
         title="Consumer Insurance Attorney"
+        photo={{ src: "/images/kathleen-forest.jpg", alt: "Kathleen DeFever standing in a sunlit forest", focus: "45% 30%" }}
         lede="Trained in insurance law and litigation — the right fit once a claim has become an unsolvable conflict."
-        photo={{ src: "/images/kathleen-peach.jpg", alt: "Portrait of Kathleen DeFever", focus: "50% 30%" }}
       />
       <section className="content-sec with-aside">
         <div className="content-body">
@@ -59,7 +61,7 @@ export default function ConsumerInsuranceAttorneyPage() {
             </Link>
           </div>
         </div>
-        <SideCard />
+        <SideCard links={HELP_LINKS} current="/consumer-insurance-attorney" title="Getting help" />
       </section>
     </main>
   );

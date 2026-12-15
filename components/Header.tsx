@@ -18,8 +18,8 @@ const STICK_AT = 160;
 
 export default function Header() {
   const pathname = usePathname();
-  // Every page opens with a photo hero except blog articles, so the header floats over it.
-  const overHero = !pathname.startsWith("/blog/");
+  // Only the homepage opens with a photo hero; interior pages get a solid bar above their title band.
+  const overHero = pathname === "/";
   // The menu is "open for" a specific path, so navigating closes it automatically.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;

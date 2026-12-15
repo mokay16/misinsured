@@ -33,10 +33,10 @@ export default function HowWeHelpPage() {
   return (
     <main>
       <PageHead
-        eyebrow="How we help"
+        current="How We Help"
         title="We find what they overlook."
+        photo={{ src: "/images/kathleen-meadow-plum.jpg", alt: "Kathleen DeFever standing in a meadow wearing fire boots", focus: "50% 40%" }}
         lede="Expert guidance to help you understand your claim, know your options, and decide what to do next."
-        photo={{ src: "/images/kathleen-meadow-plum.jpg", alt: "Kathleen DeFever standing in a meadow wearing fire boots", focus: "50% 60%" }}
       />
 
       <section className="sec">

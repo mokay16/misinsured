@@ -16,14 +16,12 @@ export type HeroPhoto = {
 export default function PhotoHero({
   photo,
   aside,
-  compact = false,
   labelledBy,
   children,
 }: {
   photo: HeroPhoto;
   /** Optional content floated on the fog, e.g. the rotating quote on the homepage. */
   aside?: React.ReactNode;
-  compact?: boolean;
   labelledBy?: string;
   children: React.ReactNode;
 }) {
@@ -31,7 +29,7 @@ export default function PhotoHero({
   const panelClass = ["hero-photo", layout, aside ? "has-aside" : "no-aside"].join(" ");
 
   return (
-    <section className={`hero${compact ? " compact" : ""}`} aria-labelledby={labelledBy}>
+    <section className="hero" aria-labelledby={labelledBy}>
       <div className="hero-copy">{children}</div>
 
       <div className={panelClass}>

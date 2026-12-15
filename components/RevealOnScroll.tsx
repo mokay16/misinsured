@@ -23,7 +23,7 @@ const SELECTOR = [
   ".area-photo",
   ".area-head",
   ".story-beat",
-  ".video-sec .video-frame",
+  ".video-sec .vp",
   ".bb-head",
   ".bb-topic",
   ".area-list",
