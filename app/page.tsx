@@ -17,8 +17,8 @@ import { getAllPosts, formatDate } from "@/lib/posts";
  */
 const INTRO_VIDEO: VideoSource | null = {
   kind: "file",
-  src: "/videos/misinsured.mp4",
-  poster: "/videos/misinsured-poster.jpg",
+  src: "/videos/misinsured-brand.mp4",
+  poster: "/videos/misinsured-brand-poster.jpg",
   title: "MisInsured with Kathleen DeFever",
 };
 
